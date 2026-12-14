@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Únete a nuestro crucero gay · MSC Seaview 2027 | Aquotic</title>
 <meta name="description" content="Crucero gay en grupo a bordo del MSC Seaview, del 21 al 28 de marzo de 2027. De Lisboa a Barcelona pasando por Casablanca, Málaga y Palma. Desde 986 € por persona.">
 <meta property="og:title" content="Únete a nuestro crucero gay · MSC Seaview 2027">
@@ -242,7 +243,7 @@ footer a{color:#fff}
           <span id="consent-txt">Acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a> y que Aquotic me envíe información de este crucero por WhatsApp y email, y me llame por teléfono (también con un asistente de voz automático).</span>
         </label>
         <div class="hp" aria-hidden="true"><input type="text" id="empresa" tabindex="-1" autocomplete="off"></div>
-        <button class="btn main" type="submit">Quiero ver mis precios</button>
+        <button class="btn main" type="submit">Quiero ver todos los precios</button>
       </form>
 
       <form class="step" data-step="2" id="s2" novalidate>
@@ -315,10 +316,10 @@ footer a{color:#fff}
       <ul>
         <li>Camarote individual desde 1.972 €</li>
         <li>Con balcón desde 1.376 € por persona</li>
-        <li>Incluye tasas, propinas, bebidas (Pack Easy) y actividades con el grupo</li>
+        <li>Incluye tasas, propinas, bebidas (Pack Easy), actividades con el grupo y excursiones en grupo en cada escala</li>
         <li>Reservas tu plaza con 100 € por persona</li>
       </ul>
-      <a class="btn main" href="#form">Quiero ver mis precios</a>
+      <a class="btn main" href="#form">Quiero ver todos los precios</a>
     </div>
   </div>
 
@@ -383,7 +384,7 @@ footer a{color:#fff}
     <p class="kicker">Preguntas rápidas</p>
     <h2 class="h2">Lo que más nos preguntan</h2>
     <details><summary>¿Tengo que pagar algo por apuntarme?</summary><p>No. Apuntarte solo sirve para ver tus precios y recibir la información. Cuando quieras, reservas tu plaza con 100 € por persona.</p></details>
-    <details><summary>¿Qué incluye el precio?</summary><p>El crucero de 7 noches, las tasas, las propinas, el paquete de bebidas Pack Easy y las actividades con el grupo. Las excursiones en los puertos y el seguro de viaje van aparte.</p></details>
+    <details><summary>¿Qué incluye el precio?</summary><p>El crucero de 7 noches, las tasas, las propinas, el paquete de bebidas Pack Easy, las actividades con el grupo y una excursión en grupo en cada escala (Casablanca, Málaga y Palma). El seguro de viaje va aparte.</p></details>
     <details><summary>¿Cómo se paga?</summary><p>Reservas con 100 € por persona (es un depósito no reembolsable). Un mes después pagas el 30 % del total y el resto, 65 días antes de la salida. Si reservas cuando faltan menos de 65 días, lo pagas todo de una vez.</p></details>
     <details><summary>¿Qué documentación necesito?</summary><p>DNI o pasaporte en vigor. Para la escala en Casablanca (Marruecos) te recomendamos pasaporte.</p></details>
     <details><summary>¿Cómo llego a Lisboa y vuelvo de Barcelona?</summary><p>Te ayudamos con los vuelos o el tren. Escríbeme por Instagram y lo vemos.</p></details>
@@ -393,7 +394,7 @@ footer a{color:#fff}
   <div class="end">
     <h2 class="h2">Los mejores camarotes se van primero</h2>
     <p>Mira tus precios y guarda tu plaza con 100 €.</p>
-    <a class="cta" href="#form">Quiero ver mis precios</a><br>
+    <a class="cta" href="#form">Quiero ver todos los precios</a><br>
     <a class="igline" href="https://ig.me/m/pablodecrucero" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>¿Dudas? Escríbeme por Instagram</a>
   </div>
 </div>
@@ -412,7 +413,7 @@ footer a{color:#fff}
   <span><a href="https://ig.me/m/pablodecrucero" target="_blank" rel="noopener">@pablodecrucero</a></span>
 </div></footer>
 
-<a class="sticky hide" id="sticky" href="#form">Quiero ver mis precios</a>
+<a class="sticky hide" id="sticky" href="#form">Quiero ver todos los precios</a>
 
 <script>
 /* =========================================================
@@ -510,7 +511,7 @@ $("s1").addEventListener("submit", async e => {
   catch (err) { console.warn(err); }   // si falla, seguimos: el cliente no se queda bloqueado
   try { window.fbq && fbq("track", "Lead", { content_name: CONFIG.campania }); } catch (x) {}
   try { window.gtag && gtag("event", "generate_lead", { campaign: CONFIG.campania }); } catch (x) {}
-  b.disabled = false; b.textContent = "Quiero ver mis precios";
+  b.disabled = false; b.textContent = "Quiero ver todos los precios";
   go(2);
 });
 
