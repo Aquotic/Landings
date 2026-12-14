@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Línea Senior · Cruceros acompañados para mayores de 60 | Aquotic</title>
+<title>Cruceros acompañados para mayores de 60 · Con guía de principio a fin | Aquotic</title>
 <meta name="description" content="9 cruceros con guía acompañante para mayores de 60, de principio a fin. Desde 673 € con tasas, propinas y bebidas incluidas. Te llamamos sin compromiso.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e2244">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* Línea Senior (el folleto de papel): azul marino y coral. Letra grande para leer sin gafas. */
+/* Mismos colores que el folleto de papel: azul marino y coral. Letra grande para leer sin gafas. */
 :root{
   --navy:#0e2244; --navy2:#1b3563; --coral:#f2545b; --coral-d:#d9424a; --ink:#16233a; --soft:#56627a; --line:#dfe5ee; --tint:#eef3fa;
   --wa:#1f7a55; --wa-bg:#e2f3e9; --ok:#1f7a55;
@@ -34,7 +34,7 @@ h1,h2,h3,.h2{font-family:var(--h)}
 .ls{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
 .ls i{font-style:normal;width:38px;height:38px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--h);font-weight:800;font-size:17px;letter-spacing:-.04em;color:var(--navy)}
 .ls i span{color:var(--coral)}
-.ls b{font-family:var(--h);font-weight:800;font-size:16px;letter-spacing:.02em;line-height:1.1;display:block}
+.ls b{font-family:var(--h);font-weight:800;font-size:23px;letter-spacing:-.02em;line-height:1;display:block}
 .ls small{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--coral);font-weight:700}
 .tel{font-size:15px;font-weight:700;color:#fff;text-decoration:none;background:var(--coral);padding:9px 14px;border-radius:999px;white-space:nowrap}
 
@@ -44,10 +44,17 @@ h1,h2,h3,.h2{font-family:var(--h)}
 .hero h1{font-weight:300;font-size:clamp(38px,10vw,58px);letter-spacing:-.02em;line-height:1.05;margin-top:6px}
 .hero h1 b{font-weight:800}
 .hero .line{width:64px;height:4px;background:var(--coral);margin:16px 0 0}
-.hero img{width:100%;aspect-ratio:1400/760;object-fit:cover;margin-top:18px}
-.hero .lead{font-size:19px;padding-block:16px 4px;color:#e4eaf4}
+.hero .hgrid{display:grid;gap:18px;padding-block:6px 10px}
+.hero .lead{font-size:19px;padding-top:14px;color:#e4eaf4}
+.gbadge{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;background:#fff;color:var(--ink);font-size:15.5px;padding:7px 14px;border-radius:999px}
+.gbadge .st{color:#f5a524;letter-spacing:1px}
+.himg img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+.hlab{font-family:var(--h);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c9d3e6;padding-top:4px}
+.hero .indice{padding-bottom:18px;margin-top:8px}
+.hero .indice a{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
+.hero .indice a small{color:#ffb0b4}
 .hero .lead b{color:#fff}
-.ctas{display:grid;gap:10px;padding-block:14px 22px}
+.ctas{display:grid;gap:10px;padding-block:16px 4px}
 
 /* Botones */
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:19px;padding:16px 20px;border-radius:999px;text-decoration:none;transition:background .15s,transform .1s;min-height:56px;text-align:center}
@@ -190,6 +197,13 @@ body.ok .incg .x{display:block}
 .call.done form{display:none}
 .call.done .ok-msg{display:grid;gap:10px}
 
+dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--navy);color:#fff;margin:auto}
+dialog::backdrop{background:rgba(6,14,30,.62)}
+#fm{padding:22px 20px 20px;position:relative}
+#fm .k{color:#ff9aa0}
+#fm .h2{color:#fff;padding-right:36px}
+.cerrar{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:max(14px,env(safe-area-inset-top,0px));z-index:30;background:var(--ok);color:#fff;font-weight:700;padding:14px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(520px,calc(100% - 24px));text-align:center}
 footer{margin-top:48px;background:var(--tint);padding:24px 0 120px;font-size:15px;color:var(--soft)}
 footer .wrap{display:grid;gap:6px}
 .sticky{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;transition:opacity .2s,transform .2s}
@@ -197,7 +211,11 @@ footer .wrap{display:grid;gap:6px}
 .sticky.hide{opacity:0;transform:translateY(20px);pointer-events:none}
 @media (min-width:900px){
   .wrap{max-width:760px}
+  .hw{max-width:1140px}
+  .hero .hgrid{grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding-block:30px 12px}
+  .himg img{aspect-ratio:4/3;max-height:460px}
   .ctas{grid-template-columns:1fr 1fr}
+  .ctas .js-ver{grid-column:1/-1}
   .trip .acts{grid-template-columns:1fr 1fr}
   .trip .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
   .sticky{display:none}
@@ -210,50 +228,52 @@ footer .wrap{display:grid;gap:6px}
 <body>
 
 <header class="bar">
-  <div class="wrap">
-    <a class="ls" href="#arriba" aria-label="Línea Senior, cruceros acompañados"><i aria-hidden="true">L<span>S</span></i><span><b>LÍNEA SENIOR</b><small>CRUCEROS ACOMPAÑADOS</small></span></a>
+  <div class="wrap hw">
+    <a class="ls" href="#arriba" aria-label="Aquotic, cruceros acompañados"><span><b>Aquotic</b><small>CRUCEROS ACOMPAÑADOS</small></span></a>
     <a class="tel js-tel" href="#">📞 <span class="js-telv"></span></a>
   </div>
 </header>
 
 <div class="hero" id="arriba">
-  <div class="wrap">
-    <p class="kick">Cruceros con guía acompañante · Mayores de 60</p>
-    <h1>Ahora te toca <b>a ti.</b></h1>
-    <div class="line"></div>
-  </div>
-  <img src="/mayores/img/portada.jpg" alt="Pareja en la cubierta de un barco al atardecer" fetchpriority="high" width="1400" height="760">
-  <div class="wrap">
-    <p class="lead"><b>9 cruceros con guía acompañante, de principio a fin.</b> Desde <b>673 €</b> por persona, con tasas, propinas y bebidas incluidas.</p>
-    <div class="ctas">
-      <a class="btn wa js-wa" href="#" data-salida="">WhatsApp</a>
-      <a class="btn ghost js-llamar" href="#te-llamamos" data-salida="">Prefiero que me llamen</a>
+  <div class="wrap hw hgrid">
+    <div class="htxt">
+      <p class="kick">Cruceros con guía acompañante · Mayores de 60</p>
+      <h1>Ahora te toca <b>a ti.</b></h1>
+      <div class="line"></div>
+      <p class="lead"><b>9 cruceros con guía acompañante, de principio a fin.</b> Desde <b>673 €</b> por persona, con tasas, propinas y bebidas incluidas.</p>
+      <p class="gbadge"><span class="st" aria-hidden="true">★★★★★</span><span><b class="js-nota">4,9</b> en Google · <span class="js-opiniones">2.085</span> opiniones</span></p>
+      <div class="ctas">
+        <a class="btn main js-ver" href="#te-llamamos" data-salida="">Ver fechas y precios</a>
+        <a class="btn wa js-wa" href="#" data-salida="">WhatsApp</a>
+        <a class="btn ghost js-llamar" href="#te-llamamos" data-salida="">Prefiero que me llamen</a>
+      </div>
     </div>
+    <div class="himg"><img src="/mayores/img/portada.jpg" alt="Pareja en la cubierta de un barco al atardecer" fetchpriority="high" width="1000" height="635"></div>
   </div>
+  <div class="wrap hw"><p class="hlab">Los 9 cruceros de 2027</p><nav class="indice" id="indice" aria-label="Los 9 cruceros"></nav></div>
 </div>
 
 <main class="wrap">
   <div class="trust">
-    <span><span class="st" aria-hidden="true">★★★★★</span> <b class="js-nota">4,9</b> en Google · <span class="js-opiniones">2.085</span> opiniones</span>
     <span class="ok"><span class="js-anos"></span> años organizando cruceros</span>
     <span class="ok">Te atiende una persona</span>
+    <span class="ok">Precio por escrito antes de reservar</span>
   </div>
 
   <div class="gancho">
-    <h3>Déjanos tu nombre y teléfono y te lo enseñamos todo</h3>
+    <h3>De cada crucero te enseñamos</h3>
     <ul>
       <li>Todas las fechas y el precio de cada una</li>
       <li>El itinerario día a día, con los horarios de cada puerto</li>
       <li>Todo lo que incluye tu billete</li>
     </ul>
-    <a class="btn main js-llamar" href="#te-llamamos" data-salida="">Ver todas las fechas y precios</a>
+    <a class="btn main js-ver" href="#te-llamamos" data-salida="">Ver todas las fechas y precios</a>
   </div>
 
   <section id="salidas">
     <p class="k">Calendario 2027</p>
     <h2 class="h2">Elige tu <b>crucero</b></h2>
-    <p class="sub">Toca uno para ir directo. ¿Buscas otra fecha o un puerto más cerca de casa? Mira los <a href="/guias/cruceros-desde-espana" style="color:var(--coral-d);font-weight:700">cruceros que salen desde España</a>.</p>
-    <nav class="indice" id="indice" aria-label="Los 9 cruceros"></nav>
+    <p class="sub">¿Buscas otra fecha o un puerto más cerca de casa? Mira los <a href="/guias/cruceros-desde-espana" style="color:var(--coral-d);font-weight:700">cruceros que salen desde España</a>.</p>
     <div class="trips" id="trips"></div>
   </section>
 
@@ -262,12 +282,12 @@ footer .wrap{display:grid;gap:6px}
     <h2 class="h2">Así te acompañamos, <b>paso a paso</b></h2>
     <div class="pasos">
       <div data-n="1"><p><b>Antes de salir</b><span>Te llamamos para conocerte y resolver todas tus dudas, y te enviamos toda la documentación.</span></p></div>
-      <div data-n="2"><p><b>El día de la salida</b><span>Te esperamos con un cartel de Línea Senior, te ayudamos con las maletas y embarcamos juntos.</span></p></div>
+      <div data-n="2"><p><b>El día de la salida</b><span>Te esperamos con un cartel de Aquotic, te ayudamos con las maletas y embarcamos juntos.</span></p></div>
       <div data-n="3"><p><b>A bordo</b><span>Cada mañana tienes el programa en español y cada noche cenamos todos juntos.</span></p></div>
       <div data-n="4"><p><b>En cada puerto</b><span>Bajamos juntos de excursión, a paso tranquilo y con paradas.</span></p></div>
       <div data-n="5"><p><b>De vuelta a casa</b><span>Te acompañamos en el desembarque hasta la salida del puerto.</span></p></div>
     </div>
-    <div class="foto"><img src="/mayores/img/guia.jpg" alt="Guía acompañante con una pareja de viajeros en el puerto" loading="lazy" width="1200" height="454"></div>
+    <div class="foto"><img src="/mayores/img/guia.jpg" alt="Guía acompañante con una pareja de viajeros en el puerto" loading="lazy" width="1200" height="380"></div>
   </section>
 
   <section>
@@ -287,7 +307,7 @@ footer .wrap{display:grid;gap:6px}
       <div class="x"><b>Atención en español</b><span>Antes, durante y después</span></div>
       <div class="x"><b>Vuelo y traslados</b><span>En las salidas con vuelo</span></div>
       <div class="x"><b>Excursiones con guía</b><span>En español, contratando el pack «Tres Perlas»</span></div>
-      <a class="mas js-llamar" href="#te-llamamos" data-salida=""><b>+8</b><span>cosas más. Déjanos tu teléfono y te las contamos</span></a>
+      <a class="mas js-ver" href="#te-llamamos" data-salida=""><b>+8</b><span>cosas más. Pulsa para verlas</span></a>
     </div>
   </section>
 
@@ -304,7 +324,7 @@ footer .wrap{display:grid;gap:6px}
 
   <section class="call" id="te-llamamos">
     <p class="k">Te llamamos gratis</p>
-    <h2 class="h2">Déjanos tu nombre y teléfono</h2>
+    <h2 class="h2">¿Prefieres que te llamemos?</h2>
     <p class="sub">Te llamamos sin compromiso y, nada más enviarlo, ves en esta página todas las fechas, los precios y lo que incluye cada crucero.</p>
     <p class="elegido" id="elegido" aria-live="polite"></p>
     <form id="fcall" novalidate>
@@ -326,6 +346,23 @@ footer .wrap{display:grid;gap:6px}
   </section>
 </main>
 
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <form id="fm" novalidate>
+    <button type="button" class="cerrar" id="dlg-x" aria-label="Cerrar">×</button>
+    <p class="k">Fechas y precios</p>
+    <h2 class="h2" id="dlg-t">¿A quién se los enseñamos?</h2>
+    <p class="elegido" id="m-elegido" aria-live="polite"></p>
+    <div class="f" id="m-f-nombre"><label for="m-nombre">Tu nombre</label><input type="text" id="m-nombre" autocomplete="given-name" maxlength="80"><div class="err"></div></div>
+    <div class="f" id="m-f-tel"><label for="m-tel">Tu teléfono</label><input type="tel" id="m-tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000" maxlength="20"><div class="err"></div></div>
+    <div class="f"><label for="m-salida">¿Qué crucero te interesa?</label><select id="m-salida"><option value="">Todavía no lo sé</option></select></div>
+    <label class="chk" id="m-c-ok"><input type="checkbox" id="m-ok"><span id="m-consent-txt">Acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a> y que Aquotic me llame por teléfono (también con un asistente de voz automático) y me escriba por WhatsApp para hablar de estos cruceros.</span></label>
+    <input type="text" id="m-empresa" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button class="btn main" type="submit" style="margin-top:18px">Ver fechas y precios</button>
+    <p class="small" style="color:#aab6cb;margin-top:10px;text-align:center">Sin compromiso. Te llamamos de lunes a viernes.</p>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
 <footer>
   <nav class="aq-links wrap" aria-label="Más de Aquotic">
     <a href="/">Buscador de cruceros con IA</a>
@@ -337,7 +374,7 @@ footer .wrap{display:grid;gap:6px}
     <a href="/legal">Aviso legal y privacidad</a>
   </nav>
   <div class="wrap">
-    <span>Línea Senior es un servicio de Aquotic · <span class="js-anos"></span> años especialistas en cruceros · <a href="https://aquotic.com">aquotic.com</a></span>
+    <span>Aquotic · <span class="js-anos"></span> años especialistas en cruceros · <a href="https://aquotic.com">aquotic.com</a></span>
     <span>Cruceros operados por MSC Cruceros. Itinerarios, horarios y precios según la oferta de MSC Cruceros de noviembre de 2026; pueden cambiar por motivos de operación o meteorología y se confirman por escrito al reservar. Precios por persona en camarote doble, con tasas, cuota de servicio y bebidas incluidas, sujetos a disponibilidad. Seguro de viaje no incluido.</span>
   </div>
 </footer>
@@ -352,13 +389,13 @@ footer .wrap{display:grid;gap:6px}
 const CONFIG = {
   campania: "mayores-65-2027",   // nombre interno de la campaña (Clientify y Supabase): no cambiar, aunque ahora es para mayores de 60
   whatsapp: "34711518584",       // WhatsApp central: la IA saluda y lo pasa a una persona
-  telefono: "912908155",         // el de Línea Senior, el mismo del folleto
+  telefono: "912908155",         // el mismo del folleto
   supabaseUrl: "https://eyuqdogsdwxnijswlads.supabase.co",
   supabaseKey: "sb_publishable_sFyMqE-qsR5Pkg2RJidBVA_C9vFtxWX"
 };
 const OPINIONES = { nota: "4,9", total: "2.085" }; // respaldo: la cifra buena sale de /api/resenas (la misma en toda la web)
 
-/* Los 9 cruceros del folleto Línea Senior 2027, por orden de salida.
+/* Los 9 cruceros del folleto de mayores de 60 (2027), por orden de salida.
    precio = desde, por persona en doble interior (Canarias: balcón), con tasas, propinas y bebidas. */
 const SALIDAS = [
   { id: "italia-tunez-francia", cuando: "4 salidas · abril y octubre", titulo: "Italia, Túnez y Francia", barco: "MSC Virtuosa", noches: 7, desde: "ida y vuelta desde Barcelona",
@@ -458,8 +495,8 @@ $("trips").innerHTML = SALIDAS.map(s => `
       </div>
       <div class="cerrado">
         <div class="tras" aria-hidden="true">${detalle(s)}</div>
-        <div class="velo"><p>Fechas, precios, horarios y todo lo que incluye<small>Déjanos tu nombre y teléfono y lo ves al momento</small></p>
-          <a class="btn main js-llamar" href="#te-llamamos" data-salida="${s.id}">🔓 Ver fechas y precios</a></div>
+        <div class="velo"><p>Fechas, precios, horarios y todo lo que incluye</p>
+          <a class="btn main js-ver" href="#te-llamamos" data-salida="${s.id}">🔓 Ver fechas y precios</a></div>
       </div>
       <div class="abierto">${detalle(s)}</div>
       <div class="acts">
@@ -473,21 +510,36 @@ document.querySelectorAll(".js-wa").forEach(a => {
   a.href = waHref(a.dataset.salida || ""); a.target = "_blank"; a.rel = "noopener";
   if (!a.querySelector("svg")) a.insertAdjacentHTML("afterbegin", WA_SVG);
 });
-$("salida").insertAdjacentHTML("beforeend", SALIDAS.map(s => `<option value="${s.id}">${esc(s.titulo)} · desde ${eur(s.precio)}</option>`).join(""));
+["salida", "m-salida"].forEach(id => $(id).insertAdjacentHTML("beforeend", SALIDAS.map(s => `<option value="${s.id}">${esc(s.titulo)} · desde ${eur(s.precio)}</option>`).join("")));
 
-/* Si viene de un crucero, el formulario ya lo trae elegido */
+/* Si viene de un crucero, los dos formularios (el de abajo y la ventana) ya lo traen elegido */
 function elegir(id) {
   const s = SALIDAS.find(x => x.id === id);
-  if (!s) return;
-  $("salida").value = id;
-  $("elegido").textContent = "Te llamamos por: " + s.titulo + " (" + s.cuando + ")";
-  $("elegido").classList.add("si");
+  ["", "m-"].forEach(p => {
+    const el = $(p + "elegido"); if (!s) { $(p + "salida").value = ""; el.classList.remove("si"); return; }
+    $(p + "salida").value = id; el.textContent = (p ? "" : "Te llamamos por: ") + s.titulo + " (" + s.cuando + ")"; el.classList.add("si");
+  });
 }
-$("salida").addEventListener("change", () => { const v = $("salida").value; if (v) elegir(v); else $("elegido").classList.remove("si"); });
+["salida", "m-salida"].forEach(id => $(id).addEventListener("change", () => elegir($(id).value)));
+const yaDejo = () => document.body.classList.contains("ok");
 document.querySelectorAll(".js-llamar").forEach(a => a.addEventListener("click", () => {
   if (a.dataset.salida) elegir(a.dataset.salida);
-  setTimeout(() => { if (!document.body.classList.contains("ok")) $("nombre").focus({ preventScroll: true }); }, 450);
+  setTimeout(() => { if (!yaDejo()) $("nombre").focus({ preventScroll: true }); }, 450);
 }));
+
+/* «Ver fechas y precios»: ventana flotante con nombre y teléfono, sin llevarle hasta abajo */
+const dlg = $("dlg"), conVentana = !!(dlg && dlg.showModal);
+document.querySelectorAll(".js-ver").forEach(a => a.addEventListener("click", e => {
+  const id = a.dataset.salida;
+  if (yaDejo()) { e.preventDefault(); (document.getElementById(id) || $("salidas")).scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (id) elegir(id);
+  if (!conVentana) return;               // navegador muy antiguo: va al formulario de abajo
+  e.preventDefault(); dlg.showModal(); setTimeout(() => $("m-nombre").focus(), 60);
+}));
+if (conVentana) {
+  $("dlg-x").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });   // tocar fuera la cierra
+}
 // Desde el folleto (enlace con #nombre-del-crucero): se abre en ese crucero y el formulario lo trae elegido
 const ancla = decodeURIComponent(location.hash.slice(1));
 if (SALIDAS.some(s => s.id === ancla)) elegir(ancla);
@@ -502,7 +554,7 @@ fetch("/api/resenas").then(r => r.ok ? r.json() : null).then(j => {
   document.querySelectorAll(".js-opiniones").forEach(e => e.textContent = j.total);
 }).catch(() => { });
 
-/* Te llamamos: se guarda en Supabase (leads) y pasa a Clientify como el resto de landings */
+/* Nombre y teléfono: se guarda en Supabase (leads) y pasa a Clientify como el resto de landings */
 const qs = new URLSearchParams(location.search);
 const H = { apikey: CONFIG.supabaseKey, Authorization: "Bearer " + CONFIG.supabaseKey, "Content-Type": "application/json" };
 function normalizar(raw) {
@@ -513,23 +565,25 @@ function normalizar(raw) {
   return n.length === 9 ? "+34" + n : "+" + n;
 }
 function marcar(id, msg) { const b = $(id); b.classList.toggle("bad", !!msg); b.querySelector(".err").textContent = msg || ""; return !msg; }
+let toastT = 0;
+function aviso(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 7000); }
 
-$("fcall").addEventListener("submit", async e => {
+async function enviar(e, p) {      // p = "" (formulario de abajo) o "m-" (ventana flotante)
   e.preventDefault();
-  if ($("empresa").value) return;
-  const nombre = $("nombre").value.trim(), tel = normalizar($("tel").value);
-  let ok = marcar("f-nombre", nombre.length >= 2 ? "" : "Escribe tu nombre.");
-  ok = marcar("f-tel", /^\+34[6789]\d{8}$/.test(tel) || /^\+\d{10,15}$/.test(tel) && !tel.startsWith("+34") ? "" : "Revisa el teléfono: 9 números.") && ok;
-  $("c-ok").classList.toggle("bad", !$("ok").checked);
-  if (!ok || !$("ok").checked) return;
-  const b = e.submitter || e.target.querySelector("button"); b.disabled = true; b.textContent = "Enviando…";
-  const salida = $("salida").value;
+  if ($(p + "empresa").value) return;
+  const nombre = $(p + "nombre").value.trim(), tel = normalizar($(p + "tel").value);
+  let ok = marcar(p + "f-nombre", nombre.length >= 2 ? "" : "Escribe tu nombre.");
+  ok = marcar(p + "f-tel", /^\+34[6789]\d{8}$/.test(tel) || /^\+\d{10,15}$/.test(tel) && !tel.startsWith("+34") ? "" : "Revisa el teléfono: 9 números.") && ok;
+  $(p + "c-ok").classList.toggle("bad", !$(p + "ok").checked);
+  if (!ok || !$(p + "ok").checked) return;
+  const b = e.submitter || e.target.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Enviando…";
+  const salida = $(p + "salida").value;
   try {
     const id = crypto.randomUUID(), token = crypto.randomUUID();
     const r = await fetch(CONFIG.supabaseUrl + "/rest/v1/leads", { method: "POST", headers: Object.assign({ Prefer: "return=minimal" }, H),
-      body: JSON.stringify({ id, edit_token: token, whatsapp: tel, campania: CONFIG.campania, consentimiento: true, consentimiento_texto: $("consent-txt").textContent.trim(),
+      body: JSON.stringify({ id, edit_token: token, whatsapp: tel, campania: CONFIG.campania, consentimiento: true, consentimiento_texto: $(p + "consent-txt").textContent.trim(),
         utm_source: qs.get("utm_source") || "web", utm_medium: qs.get("utm_medium"), utm_campaign: qs.get("utm_campaign"),
-        utm_content: `llamar · ${salida || "sin decidir"}` }) });
+        utm_content: `${p ? "ver precios" : "llamar"} · ${salida || "sin decidir"}` }) });
     if (r.ok) {
       await fetch(CONFIG.supabaseUrl + "/rest/v1/rpc/lead_completar", { method: "POST", headers: H, body: JSON.stringify({ p_id: id, p_token: token, p_nombre: nombre, p_paso: 4 }) }).catch(() => {});
       fetch("/api/lead", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, token }) }).catch(() => {});
@@ -537,11 +591,16 @@ $("fcall").addEventListener("submit", async e => {
   } catch (err) { console.warn(err); }
   try { localStorage.setItem("ls_datos", "1"); } catch (_) { }
   document.body.classList.add("ok");
-  $("ok-nombre").textContent = nombre.split(" ")[0];
+  const pila = nombre.split(" ")[0];
+  $("ok-nombre").textContent = pila;
   $("te-llamamos").classList.add("done");
+  if (p && conVentana) dlg.close();
+  aviso("¡Gracias, " + pila + "! Ya ves todas las fechas y precios. Te llamamos muy pronto.");
   const destino = salida && document.getElementById(salida);
-  (destino || $("te-llamamos")).scrollIntoView({ behavior: "smooth", block: "start" });
-});
+  (destino || (p ? $("salidas") : $("te-llamamos"))).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("fcall").addEventListener("submit", e => enviar(e, ""));
+$("fm").addEventListener("submit", e => enviar(e, "m-"));
 
 /* Botones fijos en el móvil, ocultos mientras se ve la portada o el formulario */
 if ("IntersectionObserver" in window) {
