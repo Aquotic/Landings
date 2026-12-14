@@ -252,7 +252,7 @@ footer .wrap{display:grid;gap:6px}
   <section id="salidas">
     <p class="k">Calendario 2027</p>
     <h2 class="h2">Elige tu <b>crucero</b></h2>
-    <p class="sub">Toca uno para ir directo:</p>
+    <p class="sub">Toca uno para ir directo. ¿Buscas otra fecha o un puerto más cerca de casa? Mira los <a href="/guias/cruceros-desde-espana" style="color:var(--coral-d);font-weight:700">cruceros que salen desde España</a>.</p>
     <nav class="indice" id="indice" aria-label="Los 9 cruceros"></nav>
     <div class="trips" id="trips"></div>
   </section>
@@ -314,7 +314,7 @@ footer .wrap{display:grid;gap:6px}
       <label class="chk" id="c-ok"><input type="checkbox" id="ok"><span id="consent-txt">Acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a> y que Aquotic me llame por teléfono (también con un asistente de voz automático) y me escriba por WhatsApp para hablar de estos cruceros.</span></label>
       <input type="text" id="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <button class="btn main" type="submit" style="margin-top:18px">Que me llamen y ver los precios</button>
-      <p class="small" style="color:#aab6cb;margin-top:10px;text-align:center">Sin compromiso. Te llama una persona de lunes a viernes.</p>
+      <p class="small" style="color:#aab6cb;margin-top:10px;text-align:center">Sin compromiso. Te llamamos de lunes a viernes.</p>
     </form>
     <div class="ok-msg" role="status">
       <div class="big" aria-hidden="true">📞</div>
@@ -365,23 +365,23 @@ const SALIDAS = [
     precio: 926, tag: "Sales desde Barcelona, sin aviones", frase: "Pasear por Florencia, ver Nápoles desde la cubierta y asomarte a África en Túnez.",
     puertos: ["Barcelona", "Túnez", "Palermo", "Nápoles", "Florencia", "Marsella"], encanta: ["Florencia y Pisa desde Livorno", "Nápoles, Palermo y Túnez", "Sales y vuelves a Barcelona"],
     dias: [["Día 1", "Barcelona · embarque", "Sale 19:00"], ["Día 2", "Navegación", "Día a bordo", 1], ["Día 3", "Túnez (La Goulette)", "08:00–18:00"], ["Día 4", "Palermo", "08:00–18:00"], ["Día 5", "Nápoles", "06:00–17:00"], ["Día 6", "Livorno · Florencia", "09:00–20:00"], ["Día 7", "Marsella", "10:00–18:00"], ["Día 8", "Barcelona · llegada", "Llega 07:00"]],
-    nota: "Lleva pasaporte en vigor: hay escala en Túnez.",
+    nota: "Lleva pasaporte en vigor: hay escala en Túnez. Tu guía acompañante te avisa de la hora de vuelta al barco.",
     fechas: [["20 – 27 abr", 966], ["27 abr – 4 may", 956], ["19 – 26 oct", 986], ["26 oct – 2 nov", 926]] },
   { id: "riviera-roma-mallorca", cuando: "1 salida · mayo", titulo: "Riviera italiana, Roma y Mallorca", barco: "MSC World Europa", noches: 7, desde: "ida y vuelta desde Barcelona",
-    precio: 1063, tag: "Sales desde Barcelona, sin aviones", frase: "Las casitas de colores de la Riviera, un día entero en Roma y la calma de Palma.",
+    precio: 1063, tag: "Sales desde Barcelona, sin aviones", frase: "Las casitas de colores de la Riviera, un día entero en Roma y la luz de Palma para despedir el viaje.",
     puertos: ["Barcelona", "Marsella", "Génova", "La Spezia", "Roma", "Palma"], encanta: ["Uno de los barcos más modernos", "Las Cinque Terre desde La Spezia", "Un día en Roma y otro en Palma"],
     dias: [["Día 1", "Barcelona · embarque", "Sale 17:00"], ["Día 2", "Marsella", "09:00–19:00"], ["Día 3", "Génova", "08:00–18:00"], ["Día 4", "La Spezia", "07:00–18:00"], ["Día 5", "Civitavecchia · Roma", "07:00–19:00"], ["Día 6", "Navegación", "Día a bordo", 1], ["Día 7", "Palma de Mallorca", "09:00–21:00"], ["Día 8", "Barcelona · llegada", "Llega 08:00"]],
-    nota: "Basta con el DNI en vigor.", fechas: [["8 – 15 may", 1063]] },
+    nota: "Basta con el DNI en vigor. Tu guía acompañante te avisa de la hora de vuelta al barco.", fechas: [["8 – 15 may", 1063]] },
   { id: "fiordos-noruegos", cuando: "1 salida · mayo", titulo: "Fiordos noruegos y Copenhague", barco: "MSC Euribia", noches: 7, desde: "con vuelo incluido",
     precio: 1709, vuelo: true, tag: "Vuelo y traslados incluidos desde Barcelona", frase: "Montañas que caen al agua, cascadas y pueblos de madera.",
     puertos: ["Kiel", "Copenhague", "Hellesylt", "Ålesund", "Flåm"], encanta: ["Fiordos y cascadas de postal", "Copenhague y sus casas de colores", "En mayo apenas anochece"],
     dias: [["Día 1", "Kiel · embarque", "Sale 19:00"], ["Día 2", "Copenhague", "08:00–18:00"], ["Día 3", "Navegación", "Día a bordo", 1], ["Día 4", "Hellesylt", "09:00–21:00"], ["Día 5", "Ålesund", "07:00–17:00"], ["Día 6", "Flåm", "07:00–18:00"], ["Día 7", "Navegación", "Día a bordo", 1], ["Día 8", "Kiel · llegada", "Llega 09:00"]],
-    nota: "Basta con el DNI en vigor. Vuelo desde Barcelona; también desde Valencia (+18 €) y Madrid (+45 €).", fechas: [["15 – 22 may", 1709]], conVuelo: true },
+    nota: "En mayo, en Noruega hace unos 10–15 grados: lleva abrigo. Basta con el DNI en vigor. Vuelo desde Barcelona; también desde Valencia (+18 €) y Madrid (+45 €).", fechas: [["15 – 22 may", 1709]], conVuelo: true },
   { id: "venecia-montenegro-grecia", cuando: "2 salidas · mayo y junio", titulo: "Venecia, Montenegro y Grecia", barco: "MSC Lirica", noches: 7, desde: "con vuelo incluido",
     precio: 1276, vuelo: true, tag: "Vuelo y traslados incluidos desde Barcelona", frase: "Zarpar desde Venecia, entrar en la bahía de Kotor y pasar una noche entera en Mykonos.",
     puertos: ["Venecia", "Kotor", "Mykonos", "Syros", "Ancona"], encanta: ["Zarpar desde Venecia", "Kotor: un fiordo mediterráneo", "Una noche entera en Mykonos"],
     dias: [["Día 1", "Venecia · embarque", "Sale 16:00"], ["Día 2", "Kotor (Montenegro)", "15:00–20:30"], ["Día 3", "Navegación", "Día a bordo", 1], ["Día 4", "Mykonos (Grecia)", "10:00–24:00"], ["Día 5", "Syros (Grecia)", "Hasta 16:00"], ["Día 6", "Navegación", "Día a bordo", 1], ["Día 7", "Ancona (Italia)", "14:00–20:30"], ["Día 8", "Venecia · llegada", "Llega 08:00"]],
-    nota: "En Kotor y Mykonos se puede bajar en lancha; te ayudan. Desde Madrid: +72 € (29 may) y +54 € (12 jun).", fechas: [["29 may – 5 jun", 1276], ["12 – 19 jun", 1374]], conVuelo: true },
+    nota: "En Kotor y Mykonos se puede bajar en lancha; te ayudan. La documentación te la confirmamos al reservar. Desde Madrid: +72 € (29 may) y +54 € (12 jun).", fechas: [["29 may – 5 jun", 1276], ["12 – 19 jun", 1374]], conVuelo: true },
   { id: "islas-griegas-turquia", cuando: "1 salida · junio", titulo: "Islas griegas y Turquía", barco: "MSC Divina", noches: 7, desde: "desde Roma, con vuelo incluido",
     precio: 1747, vuelo: true, tag: "Vuelo y traslados incluidos desde Madrid o Barcelona", frase: "El atardecer de Santorini, las callejuelas blancas de Mykonos y la costa turca en Marmaris.",
     puertos: ["Roma", "Mykonos", "Marmaris", "Santorini", "Nápoles"], encanta: ["El atardecer de Santorini", "Las casitas blancas de Mykonos", "Grecia y Turquía en una semana"],
@@ -391,12 +391,12 @@ const SALIDAS = [
     precio: 1197, tag: "Sales desde Valencia, sin aviones", frase: "El Puerto Viejo de Marsella, una mañana en Roma y los cannoli de Palermo.",
     puertos: ["Valencia", "Marsella", "Génova", "Roma", "Palermo", "Ibiza"], encanta: ["Sales desde Valencia, sin aviones", "Roma y Palermo en el mismo viaje", "Una noche en Ibiza"],
     dias: [["Día 1", "Valencia · embarque", "Sale 16:00"], ["Día 2", "Marsella (Francia)", "13:00–19:00"], ["Día 3", "Génova (Italia)", "09:00–17:00"], ["Día 4", "Civitavecchia · Roma", "08:00–19:00"], ["Día 5", "Palermo (Sicilia)", "11:00–20:00"], ["Día 6", "Navegación", "Día a bordo", 1], ["Día 7", "Ibiza", "12:30–23:00"], ["Día 8", "Valencia · llegada", "Llega 07:00"]],
-    nota: "Basta con el DNI en vigor.", fechas: [["2 – 9 sep", 1197]] },
+    nota: "Basta con el DNI en vigor. Tu guía acompañante te avisa de la hora de vuelta al barco.", fechas: [["2 – 9 sep", 1197]] },
   { id: "ibiza-roma-costa-azul", cuando: "2 salidas · octubre", titulo: "Ibiza, Roma y la Costa Azul", barco: "MSC Fantasia", noches: 7, desde: "ida y vuelta desde Barcelona",
     precio: 903, tag: "Sales desde Barcelona, sin aviones", frase: "Ibiza al caer la tarde, Roma por la mañana y un paseo por Cannes.",
     puertos: ["Barcelona", "Ibiza", "Cagliari", "Roma", "Florencia", "Cannes"], encanta: ["Una tarde-noche en Ibiza", "Roma y Florencia en una semana", "Cannes y la Costa Azul"],
     dias: [["Día 1", "Barcelona · embarque", "Sale 21:00"], ["Día 2", "Ibiza", "12:30–23:30"], ["Día 3", "Navegación", "Día a bordo", 1], ["Día 4", "Cagliari (Cerdeña)", "08:00–17:00"], ["Día 5", "Civitavecchia · Roma", "08:00–19:00"], ["Día 6", "Livorno · Florencia", "08:00–18:00"], ["Día 7", "Cannes (Francia)", "07:00–17:00"], ["Día 8", "Barcelona · llegada", "Llega 09:00"]],
-    nota: "Basta con el DNI en vigor.", fechas: [["21 – 28 oct", 966], ["28 oct – 4 nov", 903]] },
+    nota: "Basta con el DNI en vigor. Tu guía acompañante te avisa de la hora de vuelta al barco.", fechas: [["21 – 28 oct", 966], ["28 oct – 4 nov", 903]] },
   { id: "canarias-madeira", cuando: "4 salidas · noviembre y diciembre", titulo: "Islas Canarias y Madeira", barco: "MSC Euribia", noches: 7, desde: "ida y vuelta desde Tenerife",
     precio: 1056, tag: "En balcón · también con vuelo desde Madrid", frase: "Huir del frío en noviembre, ver el mar desde tu balcón y conocer seis islas sin deshacer la maleta.",
     puertos: ["Tenerife", "Fuerteventura", "Madeira", "Lanzarote", "Gran Canaria", "La Palma"], encanta: ["Unos 22 grados en noviembre", "Camarote con balcón", "Seis islas sin deshacer maletas"],
@@ -404,10 +404,10 @@ const SALIDAS = [
     nota: "Salida del 14 de noviembre: la navegación es el día 3 y Madeira el día 4 (14:00–20:00). Precios en camarote doble con balcón.",
     fechas: [["14 – 21 nov", 1056, 1335], ["21 – 28 nov", 1096, 1375], ["28 nov – 5 dic", 1056, 1335], ["5 – 12 dic", 1076, 1335]], dosPrecios: true },
   { id: "minicrucero-marsella-genova", cuando: "1 salida · noviembre", titulo: "Minicrucero: Marsella y Génova", barco: "MSC World Europa", noches: 4, desde: "ida y vuelta desde Barcelona",
-    precio: 673, tag: "Ideal para un primer crucero", frase: "Cuatro noches para probar qué es un crucero: el puerto viejo de Marsella, Génova y un día entero en el barco.",
+    precio: 673, tag: "Sales desde Barcelona, sin aviones", frase: "Cuatro noches para probar qué es un crucero: el puerto viejo de Marsella, Génova y un día entero en el barco.",
     puertos: ["Barcelona", "Marsella", "Génova"], encanta: ["Ideal para un primer crucero", "Cuatro noches y sin aviones", "El puerto viejo de Marsella y Génova"],
     dias: [["Día 1", "Barcelona · embarque", "Sale 18:00"], ["Día 2", "Marsella (Francia)", "09:00–17:00"], ["Día 3", "Génova (Italia)", "08:00–18:00"], ["Día 4", "Navegación", "Día a bordo", 1], ["Día 5", "Barcelona · llegada", "Llega 08:00"]],
-    nota: "Basta con el DNI en vigor.", fechas: [["22 – 26 nov", 673]] }
+    nota: "Basta con el DNI en vigor. Tu guía acompañante te avisa de la hora de vuelta al barco.", fechas: [["22 – 26 nov", 673]] }
 ];
 const INCLUYE = ["Camarote privado con baño durante todo el crucero", "Todas las comidas durante toda la semana", "Pack Easy de bebidas: café, vino, cerveza, refrescos, agua, cócteles y combinados", "Guía acompañante durante todo el viaje", "Tasas de embarque obligatorias", "Tasas de servicio obligatorias (propinas)"];
 
@@ -434,7 +434,7 @@ function detalle(s) {
     ? `<table class="fechas"><tr><th>Salida</th><th>Sin vuelo</th><th>Con vuelo</th></tr>${s.fechas.map(f => `<tr><td>${esc(f[0])}</td><td>${eur(f[1])}</td><td>${eur(f[2])}</td></tr>`).join("")}</table>`
     : `<table class="fechas"><tr><th>Salida</th><th>${s.conVuelo ? "Con vuelo" : "Desde"}</th></tr>${s.fechas.map(f => `<tr><td>${esc(f[0])}</td><td>${eur(f[1])}</td></tr>`).join("")}</table>`;
   return `<div class="bloque"><h4>Fechas y precios</h4>${fechas}<p class="nota">Por persona en camarote doble${s.id === "canarias-madeira" ? " con balcón" : " interior"}, con tasas, propinas y bebidas incluidas${s.conVuelo || s.dosPrecios ? "; con vuelo, incluye vuelos y traslados aeropuerto–puerto–aeropuerto" : ""}.</p></div>
-    <div class="bloque"><h4>Día a día</h4><div class="days">${s.dias.map(d => `<div class="${d[3] ? "sea" : ""}"><b>${esc(d[0])}</b><span style="text-align:left;white-space:normal;color:inherit">${esc(d[1])}</span><span>${esc(d[2])}</span></div>`).join("")}</div><p class="nota">${esc(s.nota)} Tu guía acompañante te avisa de la hora de vuelta al barco.</p></div>
+    <div class="bloque"><h4>Día a día</h4><div class="days">${s.dias.map(d => `<div class="${d[3] ? "sea" : ""}"><b>${esc(d[0])}</b><span style="text-align:left;white-space:normal;color:inherit">${esc(d[1])}</span><span>${esc(d[2])}</span></div>`).join("")}</div><p class="nota">${esc(s.nota)}</p></div>
     <div class="bloque"><h4>Tu viaje incluye</h4><ul class="inc">${INCLUYE.concat(s.vuelo ? ["Vuelos y traslados aeropuerto–puerto–aeropuerto"] : []).map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`;
 }
 
