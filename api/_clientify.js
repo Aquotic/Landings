@@ -13,7 +13,7 @@ export const CAMPANIAS = {
     etiqueta: "landing-seaview-gay-2027"
   },
   "mayores-65-2027": {
-    crucero: "Línea Senior · cruceros con guía acompañante para mayores de 60 · 2027 (9 cruceros del folleto)",
+    crucero: "Cruceros acompañados para mayores de 60 · 2027 (9 cruceros del folleto)",
     origen: "landing-mayores-65",
     fuente: "Landing mayores de 65",
     etiqueta: "landing-mayores-65"
