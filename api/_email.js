@@ -99,7 +99,7 @@ export function emailReservaConfirmada(r) {
       ${fila("Viajeros", viajeros)}
       ${fila("Total del crucero", eur(r.total))}
     </table>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.5;color:#6f686b">Incluye tasas, propinas, paquete de bebidas Pack Easy y actividades con el grupo. Excursiones y seguro, aparte.</p>`) +
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.5;color:#6f686b">Incluye tasas, propinas, paquete de bebidas Pack Easy, actividades con el grupo y una excursión en grupo en cada escala. El seguro, aparte.</p>`) +
     bloque("Tus pagos", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
       ${pagos.map(p => fila(esc(p.cuando), eur(p.importe), { ok: p.hecho })).join("")}
     </table>

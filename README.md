@@ -41,3 +41,10 @@ Toda landing nueva lleva en el `<footer>` el bloque `nav.aq-links` con los enlac
 
 Además, cada landing enlaza en su contenido a la página del buscador que más le corresponda
 (crucero gay → `/barcos/msc-seaview`; mayores → `/guias/cruceros-desde-espana`).
+
+## Fotos de personas (crucero gay), licencia
+Cambiadas el 14/12/2026 (Pablo: «que nadie se queje», sin caras reconocibles). Las tres son de Unsplash con la Licencia Unsplash (gratis, uso comercial, sin atribución obligatoria):
+- photo-1675099826812-43f1caa6b1df — https://unsplash.com/photos/mYJV_MXaTZc (Jessica Scaff), beso con caras cortadas y manos.
+- photo-1641938567172-7cc5f67e5d2a — https://unsplash.com/photos/Sr1fBj9CDQ8 (Melvin), siluetas al atardecer junto al puerto.
+- photo-1636956657748-17551226d71f — https://unsplash.com/photos/rnV8b7bKkPo (Megan Stallings), siluetas abrazadas frente al mar.
+Las fotos del barco (/crucero-gay/img) son de MSC (Pablo: «Las de MSC no hay problema»).
