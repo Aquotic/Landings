@@ -135,7 +135,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 <main class="wrap">
   <div class="trust" aria-label="Por qué Aquotic">
-    <span><span class="st" aria-hidden="true">★★★★★</span> <b>4,9</b> en Google · 1.937 opiniones</span>
+    <span><span class="st" aria-hidden="true">★★★★★</span> <b class="js-nota">4,9</b> en Google · <span class="js-opiniones">2.085</span> opiniones</span>
     <span class="ok">17 años especialistas en cruceros</span>
     <span class="ok">Pago seguro</span>
   </div>
@@ -372,6 +372,12 @@ $("f").addEventListener("submit", async e => {
     btn.disabled = false; btn.textContent = txt;
   }
 });
+/* Opiniones de Google: la misma cifra que en toda la web (/api/resenas) */
+fetch("/api/resenas").then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !/^\d,\d$/.test(j.nota || "") || !/^\d{1,2}\.\d{3}$/.test(j.total || "")) return;
+  document.querySelectorAll(".js-nota").forEach(e => e.textContent = j.nota);
+  document.querySelectorAll(".js-opiniones").forEach(e => e.textContent = j.total);
+}).catch(() => { });
 </script>
 </body>
 </html>
