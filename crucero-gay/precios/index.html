@@ -64,6 +64,7 @@ h1{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
 .price span{font-size:14px;color:var(--soft)}
 .cabin .total{font-size:13.5px;color:var(--soft);margin-top:2px}
 
+.cabin.agotado{opacity:.6}.cabin.agotado .price b{text-decoration:line-through}.pick.off{color:var(--soft);cursor:default}
 .pick{display:inline-block;margin-top:12px;font-weight:700;font-size:15px;color:var(--accent-d);text-decoration:none}
 /* Qué incluye */
 .inc{margin-top:22px;border:1.5px solid var(--line);border-radius:18px;padding:18px}
@@ -130,15 +131,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </section>
 
   <section class="cabins" aria-label="Precios por camarote">
-    <article class="cabin" id="c-interior">
-      <div class="row"><h3>Interior</h3><span class="tag hot" id="t-interior">¡Últimos camarotes!</span></div>
-      <p class="desc">Camarote sin ventana. Perfecto si pasas el día fuera y solo vuelves a dormir.</p>
+    <article class="cabin agotado" id="c-interior">
+      <div class="row"><h3>Interior</h3><span class="tag hot" id="t-interior">Agotado</span></div>
+      <p class="desc">Ya no quedan camarotes interiores en el grupo. Quedan camarotes con balcón.</p>
       <div class="price"><b id="p-interior">986 €</b><span id="u-interior">por persona</span></div>
       <p class="total" id="x-interior"></p>
-      <a class="pick" id="r-interior" href="/crucero-gay/reserva?camarote=interior">Reservar interior →</a>
+      <span class="pick off" id="r-interior">Agotado</span>
     </article>
-    <article class="cabin" id="c-balcon">
-      <div class="row"><h3>Balcón</h3><span class="tag" id="t-balcon">Con vistas al mar</span></div>
+    <article class="cabin top-pick" id="c-balcon">
+      <div class="row"><h3>Balcón</h3><span class="tag" id="t-balcon">Quedan plazas</span></div>
       <p class="desc">Camarote con balcón privado para ver amanecer en cada puerto.</p>
       <div class="price"><b id="p-balcon">1.376 €</b><span id="u-balcon">por persona</span></div>
       <p class="total" id="x-balcon"></p>
@@ -242,7 +243,7 @@ function pintar() {
   const como = { solo: "voy solo", amigo: "voy con otra persona", buscar: "quiero que me busquéis compañero" }[opcion];
   const msg = `Hola${nombre ? ", soy " + nombre : ""} 👋 Quiero reservar ${CONFIG.crucero}. ${como[0].toUpperCase() + como.slice(1)}. ¿Qué camarotes quedan?`;
   $("btn-reservar").href = "/crucero-gay/reserva?viaja=" + opcion;
-  for (const c of ["interior", "balcon"]) $("r-" + c).href = "/crucero-gay/reserva?viaja=" + opcion + "&camarote=" + c;
+  $("r-balcon").href = "/crucero-gay/reserva?viaja=" + opcion + "&camarote=balcon";
 }
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { opcion = b.dataset.v; pintar(); }));
 pintar();

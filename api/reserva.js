@@ -10,6 +10,8 @@ const PRODUCTOS = {
   "seaview-gay-2027": { nombre: "Crucero gay MSC Seaview · 21-28 marzo 2027", ruta: "/crucero-gay/reserva" }
 };
 const CAMAROTE = { interior: "Interior", balcon: "Balcón" };
+// Camarotes agotados por campaña (Pablo, 15/12: el interior del crucero gay está agotado, solo balcón)
+const AGOTADOS = { "seaview-gay-2027": ["interior"] };
 const MODO = { solo: "individual", amigo: "2 personas", buscar: "1 persona compartiendo" };
 
 export default async function handler(req, res) {
@@ -36,6 +38,7 @@ export default async function handler(req, res) {
   if (r.estado !== "pendiente") return res.status(409).json({ error: "Esta reserva ya está " + r.estado });
   const prod = PRODUCTOS[r.campania];
   if (!prod) return res.status(400).json({ error: "Producto no válido" });
+  if ((AGOTADOS[r.campania] || []).includes(r.camarote)) return res.status(409).json({ error: "El camarote " + (CAMAROTE[r.camarote] || r.camarote).toLowerCase() + " está agotado. Elige otro camarote." });
 
   const origen = permitido(req.headers.origin) ? req.headers.origin : "https://ia.aquotic.com";
   const todo = r.a_pagar_hoy >= r.total;

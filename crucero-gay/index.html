@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Únete a nuestro crucero gay · MSC Seaview 2027 | Aquotic</title>
-<meta name="description" content="Crucero gay en grupo a bordo del MSC Seaview, del 21 al 28 de marzo de 2027. De Lisboa a Barcelona pasando por Casablanca, Málaga y Palma. Desde 986 € por persona.">
+<meta name="description" content="Crucero gay en grupo a bordo del MSC Seaview, del 21 al 28 de marzo de 2027. De Lisboa a Barcelona pasando por Casablanca, Málaga y Palma. Desde 1.376 € por persona.">
 <meta property="og:title" content="Únete a nuestro crucero gay · MSC Seaview 2027">
-<meta property="og:description" content="Siete noches de Lisboa a Barcelona en grupo. Desde 986 € por persona.">
+<meta property="og:description" content="Siete noches de Lisboa a Barcelona en grupo. Desde 1.376 € por persona.">
 <meta property="og:image" content="https://ia.aquotic.com/crucero-gay/img/seaview-atardecer.jpg">
 <meta name="theme-color" content="#1d1a1c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +104,18 @@ section{padding:44px 0 0}
 .swipe{font-size:13.5px;color:var(--soft);margin-top:6px}
 
 /* Precio */
+.cabs{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.cab{border-radius:16px;overflow:hidden;background:var(--tint);position:relative}
+.cab img.f{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.cab .pl{display:block;width:100%;height:auto;background:#fff;padding:8px 10px;box-sizing:border-box;border-top:1px solid rgba(0,0,0,.06)}
+.cab .tx{padding:12px 14px 14px;font-size:15px}
+.cab .tx b{display:block;font-size:17px}
+.cab .tx span{color:var(--soft)}
+.cab .pr{display:block;margin-top:6px;font-weight:700;color:var(--accent-d)}
+.cab .flag{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px}
+.cab.out img.f,.cab.out .pl{filter:grayscale(1);opacity:.55}
+.cab.out .flag{background:#3a3a3a}
+.cab.out .pr{color:var(--soft);text-decoration:line-through}
 .price{margin-top:44px;background:var(--navy);color:#fff;border-radius:20px;overflow:hidden}
 .price img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .price .in{padding:20px}
@@ -210,7 +222,7 @@ footer a{color:#fff}
 
 <div class="wrap">
   <div class="formwrap" id="form">
-    <p class="lead"><span class="hot">¡Últimos camarotes interiores!</span> Siete noches en grupo, desde <b>986 € por persona</b>. Déjanos tu WhatsApp y ve tus precios ahora mismo.</p>
+    <p class="lead"><span class="hot">Interior agotado: quedan camarotes con balcón</span> Siete noches en grupo, desde <b>1.376 € por persona</b>. Déjanos tu WhatsApp y ve tus precios ahora mismo.</p>
 
     <div class="form" aria-live="polite">
       <div class="bar" aria-hidden="true"><b id="bar"></b></div>
@@ -307,15 +319,26 @@ footer a{color:#fff}
     <p class="sub" style="margin-top:12px">Restaurantes, cubiertas y camarotes: <a href="/barcos/msc-seaview" style="color:var(--accent-d);font-weight:700">conoce el MSC Seaview a fondo</a>.</p>
   </section>
 
+  <section id="camarotes">
+    <p class="kicker">Los camarotes</p>
+    <h2 class="h2">Interior o balcón: así son</h2>
+    <p class="sub">Fotos y planos de la ficha oficial de MSC del MSC Seaview. El interior ya está agotado: quedan camarotes con balcón.</p>
+    <div class="cabs">
+      <figure class="cab"><span class="flag">Quedan plazas</span><img class="f" src="/crucero-gay/img/camarote-balcon.jpg" alt="Camarote con balcón del MSC Seaview" loading="lazy" width="1024" height="683"><img class="pl" src="/crucero-gay/img/plano-balcon.png" alt="Plano de un camarote con balcón del MSC Seaview: cama, sofá, baño y balcón privado" loading="lazy" width="720" height="234"><figcaption class="tx"><b>Balcón</b><span>Balcón privado con vistas al mar para ver amanecer en cada puerto.</span><span class="pr">1.376 € por persona en doble · 2.752 € individual</span></figcaption></figure>
+      <figure class="cab out"><span class="flag">Agotado</span><img class="f" src="/crucero-gay/img/camarote-interior.jpg" alt="Camarote interior del MSC Seaview" loading="lazy" width="616" height="464"><img class="pl" src="/crucero-gay/img/plano-interior.png" alt="Plano de un camarote interior del MSC Seaview: cama y baño, sin ventana" loading="lazy" width="574" height="246"><figcaption class="tx"><b>Interior</b><span>Camarote sin ventana. Ya no quedan plazas en el grupo.</span><span class="pr">986 € por persona</span></figcaption></figure>
+    </div>
+    <a class="btn main" href="#form" style="margin-top:16px">Quiero reservar con balcón</a>
+  </section>
+
   <div class="price">
     <img src="/crucero-gay/img/seaview-en-alta-mar.jpg" alt="El MSC Seaview en alta mar" loading="lazy" width="1024" height="683">
     <div class="in">
-      <p class="last">¡Últimos camarotes interiores!</p>
+      <p class="last">Interior agotado · quedan camarotes con balcón</p>
       <p class="from">Precio de grupo por persona, desde</p>
-      <p class="num">986 €<small>en camarote doble</small></p>
+      <p class="num">1.376 €<small>en camarote doble con balcón</small></p>
       <ul>
-        <li>Camarote individual desde 1.972 €</li>
-        <li>Con balcón desde 1.376 € por persona</li>
+        <li>Balcón individual: 2.752 €</li>
+        <li>El camarote interior está agotado</li>
         <li>Incluye tasas, propinas, bebidas (Pack Easy), actividades con el grupo y una excursión en grupo en cada escala</li>
         <li>Reservas tu plaza con 100 € por persona</li>
       </ul>
@@ -332,7 +355,7 @@ footer a{color:#fff}
     </div>
     <div class="doubts">
       <div class="doubt"><q>No me apetece ir solo y no conocer a nadie</q><p>Viajas con un grupo organizado por Aquotic. Y si quieres, te buscamos compañero de camarote: llegas al barco conociendo ya a alguien.</p></div>
-      <div class="doubt"><q>El camarote individual se dispara de precio</q><p>Compartiendo pagas la mitad: desde 986 € por persona en interior o 1.376 € con balcón. Si no tienes con quién, te lo buscamos nosotros.</p></div>
+      <div class="doubt"><q>El camarote individual se dispara de precio</q><p>Compartiendo pagas la mitad: 1.376 € por persona en camarote con balcón. Si no tienes con quién, te lo buscamos nosotros.</p></div>
       <div class="doubt"><q>¿Me sentiré a gusto en un crucero?</q><p>Vas con gente como tú, en un grupo LGTBIQ+, y cada uno a su ritmo: tumbona, una copa al atardecer o conocer cada puerto.</p></div>
       <div class="doubt"><q>Organizar vuelos y papeles me da pereza</q><p>Te ayudamos con el vuelo o el tren a Lisboa, la vuelta desde Barcelona y la documentación que necesitas.</p></div>
       <div class="doubt"><q>Nunca he hecho un crucero</q><p>Haces la maleta una vez y cada mañana amaneces en un sitio nuevo: Lisboa, Casablanca, Málaga, Palma y Barcelona.</p></div>

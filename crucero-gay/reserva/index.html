@@ -56,6 +56,7 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:
 .trip span{font-size:14px;color:var(--muted);display:block}
 
 /* Camarote y modalidad */
+.opt.agotado{opacity:.5;cursor:not-allowed}
 .opts{display:grid;gap:10px;margin-top:14px}
 .opt{position:relative;display:block;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px 13px 44px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
 .opt input{position:absolute;left:15px;top:16px;width:18px;height:18px;accent-color:var(--brand)}
@@ -160,8 +161,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         </div>
         <p class="hint" id="m-hint"></p>
         <div class="opts" role="radiogroup" aria-label="Tipo de camarote">
-          <label class="opt"><input type="radio" name="camarote" value="interior" checked><b>Interior</b><span class="tag">¡Últimos!</span><b class="p" id="p-interior"></b><span class="d">Sin ventana. Para quien pasa el día fuera.</span></label>
-          <label class="opt"><input type="radio" name="camarote" value="balcon"><b>Balcón</b><b class="p" id="p-balcon"></b><span class="d">Con balcón privado y vistas al mar.</span></label>
+          <label class="opt agotado"><input type="radio" name="camarote" value="interior" disabled><b>Interior</b><span class="tag">Agotado</span><b class="p" id="p-interior"></b><span class="d">Sin ventana. Para quien pasa el día fuera.</span></label>
+          <label class="opt"><input type="radio" name="camarote" value="balcon" checked><b>Balcón</b><b class="p" id="p-balcon"></b><span class="d">Con balcón privado y vistas al mar.</span></label>
         </div>
       </section>
 
@@ -183,7 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <aside class="side">
       <section class="card sum" aria-labelledby="h-sum">
         <h2 id="h-sum">Tu reserva</h2>
-        <div class="line"><span id="s-cam">Interior · 2 personas</span><b id="s-pp"></b></div>
+        <div class="line"><span id="s-cam">Balcón · 2 personas</span><b id="s-pp"></b></div>
         <div class="line tot"><span>Total del crucero</span><b id="s-tot"></b></div>
         <p class="hint">Incluye tasas, propinas, paquete de bebidas Pack Easy, actividades con el grupo y una excursión en grupo en cada escala. El seguro, aparte.</p>
         <div class="today"><span>Pagas hoy</span><b id="s-hoy"></b></div>
@@ -244,7 +245,7 @@ try { lead = JSON.parse(localStorage.getItem(CONFIG.claveLanding) || "null"); } 
 const qs = new URLSearchParams(location.search);
 const pre = { modalidad: qs.get("viaja") || (lead && lead.compania), camarote: qs.get("camarote") };
 if (["solo", "amigo", "buscar"].includes(pre.modalidad)) document.querySelector(`input[name=modalidad][value=${pre.modalidad}]`).checked = true;
-if (["interior", "balcon"].includes(pre.camarote)) document.querySelector(`input[name=camarote][value=${pre.camarote}]`).checked = true;
+if (["balcon"].includes(pre.camarote)) document.querySelector(`input[name=camarote][value=${pre.camarote}]`).checked = true;
 if (lead) { if (lead.email) $("email").value = lead.email; if (lead.whatsapp) $("tel").value = lead.whatsapp; }
 if (qs.get("cancelado")) { $("aviso").textContent = "No se ha completado el pago, así que tu plaza aún no está reservada. Revisa los datos y vuelve a intentarlo."; }
 
