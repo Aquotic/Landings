@@ -235,7 +235,7 @@ function pintar() {
     const p = PRECIOS[c][opcion];
     $("p-" + c).textContent = eur(p);
     $("u-" + c).textContent = opcion === "solo" ? "camarote individual" : "por persona";
-    $("x-" + c).textContent = opcion === "solo" ? "Señal para reservar: 100 €"
+    $("x-" + c).textContent = c === "interior" ? "Ya no quedan camarotes interiores." : opcion === "solo" ? "Señal para reservar: 100 €"
       : opcion === "buscar" ? "Tú pagas solo tu parte · señal 100 €"
       : "Para los dos: " + eur(p * 2) + " · señal 100 € por persona";
   }
