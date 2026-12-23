@@ -10,8 +10,8 @@ const PRODUCTOS = {
   "seaview-gay-2027": { nombre: "Crucero gay MSC Seaview · 21-28 marzo 2027", ruta: "/crucero-gay/reserva" }
 };
 const CAMAROTE = { interior: "Interior", balcon: "Balcón" };
-// Camarotes agotados por campaña (Pablo, 15/12: el interior del crucero gay está agotado, solo balcón)
-const AGOTADOS = { "seaview-gay-2027": ["interior"] };
+// El interior tiene cupo en la base (reservas_config.interior_gay_cupo; Pablo 23/12: queda 1). interior_gay_apartar lo reserva 45 minutos
+// de forma atómica ANTES de abrir Stripe: si ya está pagado o lo está pagando otra persona, responde false.
 const MODO = { solo: "individual", amigo: "2 personas", buscar: "1 persona compartiendo" };
 
 export default async function handler(req, res) {
@@ -38,7 +38,11 @@ export default async function handler(req, res) {
   if (r.estado !== "pendiente") return res.status(409).json({ error: "Esta reserva ya está " + r.estado });
   const prod = PRODUCTOS[r.campania];
   if (!prod) return res.status(400).json({ error: "Producto no válido" });
-  if ((AGOTADOS[r.campania] || []).includes(r.camarote)) return res.status(409).json({ error: "El camarote " + (CAMAROTE[r.camarote] || r.camarote).toLowerCase() + " está agotado. Elige otro camarote." });
+  const interior = r.camarote === "interior", datos = { p_id: r.id, p_token: d.token };
+  let apartado = !interior;
+  if (interior) { try { apartado = await rpc("interior_gay_apartar", datos) === true; } catch { return res.status(502).json({ error: "No se pudo comprobar el camarote" }); } }
+  const soltar = () => interior ? rpc("interior_gay_apartar", { ...datos, p_soltar: true }).catch(() => { }) : null;
+  if (!apartado) return res.status(409).json({ error: "El último camarote interior ya está reservado o alguien lo está pagando ahora mismo. Elige balcón o prueba en unos minutos." });
 
   const origen = permitido(req.headers.origin) ? req.headers.origin : "https://ia.aquotic.com";
   const todo = r.a_pagar_hoy >= r.total;
@@ -60,6 +64,8 @@ export default async function handler(req, res) {
     success_url: `${origen}${prod.ruta}/gracias?id=${r.id}&t=${d.token}`,
     cancel_url: `${origen}${prod.ruta}?cancelado=1`
   });
+  // El único interior no se queda bloqueado: su pago caduca entre 31 y 41 minutos (fijo por ventana de 10 min, como la idempotencia)
+  if (interior) p.set("expires_at", String((Math.floor(Date.now() / 6e5) + 1) * 600 + 31 * 60));
 
   try {
     const s = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -69,11 +75,12 @@ export default async function handler(req, res) {
       signal: AbortSignal.timeout(10000)
     });
     const j = await s.json();
-    if (!s.ok || !j.url) { console.error("Stripe", s.status, j && j.error && j.error.message); return res.status(502).json({ error: "No se pudo abrir el pago" }); }
+    if (!s.ok || !j.url) { console.error("Stripe", s.status, j && j.error && j.error.message); await soltar(); return res.status(502).json({ error: "No se pudo abrir el pago" }); }
     await rpc("reserva_guardar_sesion", { p_id: r.id, p_token: d.token, p_session: j.id }).catch(() => { });
     return res.status(200).json({ url: j.url });
   } catch (e) {
     console.error(e);
+    await soltar();
     return res.status(502).json({ error: "No se pudo abrir el pago" });
   }
 }

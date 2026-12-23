@@ -131,12 +131,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </section>
 
   <section class="cabins" aria-label="Precios por camarote">
-    <article class="cabin agotado" id="c-interior">
-      <div class="row"><h3>Interior</h3><span class="tag hot" id="t-interior">Agotado</span></div>
-      <p class="desc">Ya no quedan camarotes interiores en el grupo. Quedan camarotes con balcón.</p>
+    <article class="cabin" id="c-interior" data-agotado-clase="agotado">
+      <div class="row"><h3>Interior</h3><span class="tag hot" id="t-interior" data-agotado="Agotado">¡Solo queda 1!</span></div>
+      <p class="desc" data-agotado="Ya no quedan camarotes interiores en el grupo. Quedan camarotes con balcón.">Camarote sin ventana. Perfecto si pasas el día fuera y solo vuelves a dormir.</p>
       <div class="price"><b id="p-interior">986 €</b><span id="u-interior">por persona</span></div>
       <p class="total" id="x-interior"></p>
-      <span class="pick off" id="r-interior">Agotado</span>
+      <a class="pick" id="r-interior" href="/crucero-gay/reserva?camarote=interior">Reservar interior →</a>
     </article>
     <article class="cabin top-pick" id="c-balcon">
       <div class="row"><h3>Balcón</h3><span class="tag" id="t-balcon">Quedan plazas</span></div>
@@ -228,6 +228,8 @@ const qs = new URLSearchParams(location.search);
 let opcion = ["solo", "amigo", "buscar"].includes(qs.get("viaja")) ? qs.get("viaja")
   : (guardado && ["solo", "amigo", "buscar"].includes(guardado.compania) ? guardado.compania : "amigo");
 
+let sinInterior = false;
+window.interiorAgotado = () => { sinInterior = true; $("r-interior").outerHTML = '<span class="pick off" id="r-interior">Agotado</span>'; pintar(); };
 function pintar() {
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === opcion));
   $("who-note").textContent = NOTAS[opcion];
@@ -235,7 +237,7 @@ function pintar() {
     const p = PRECIOS[c][opcion];
     $("p-" + c).textContent = eur(p);
     $("u-" + c).textContent = opcion === "solo" ? "camarote individual" : "por persona";
-    $("x-" + c).textContent = c === "interior" ? "Ya no quedan camarotes interiores." : opcion === "solo" ? "Señal para reservar: 100 €"
+    $("x-" + c).textContent = c === "interior" && sinInterior ? "Ya no quedan camarotes interiores." : opcion === "solo" ? "Señal para reservar: 100 €"
       : opcion === "buscar" ? "Tú pagas solo tu parte · señal 100 €"
       : "Para los dos: " + eur(p * 2) + " · señal 100 € por persona";
   }
@@ -243,7 +245,7 @@ function pintar() {
   const como = { solo: "voy solo", amigo: "voy con otra persona", buscar: "quiero que me busquéis compañero" }[opcion];
   const msg = `Hola${nombre ? ", soy " + nombre : ""} 👋 Quiero reservar ${CONFIG.crucero}. ${como[0].toUpperCase() + como.slice(1)}. ¿Qué camarotes quedan?`;
   $("btn-reservar").href = "/crucero-gay/reserva?viaja=" + opcion;
-  $("r-balcon").href = "/crucero-gay/reserva?viaja=" + opcion + "&camarote=balcon";
+  for (const c of ["interior", "balcon"]) if ($("r-" + c).tagName === "A") $("r-" + c).href = "/crucero-gay/reserva?viaja=" + opcion + "&camarote=" + c;
 }
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { opcion = b.dataset.v; pintar(); }));
 pintar();
@@ -273,6 +275,16 @@ function tick() {
   $("cd-m").textContent = Math.floor(ms / 6e4) % 60;
 }
 tick(); setInterval(tick, 30000);
+</script>
+<script>
+/* Queda 1 interior (Pablo 23/12). Si se vende, la base responde false y la página vuelve sola a «agotado». */
+let mia = null; try { mia = localStorage.getItem("aq_gay_reserva"); } catch (e) {} // la propia (pago a medias) no cuenta como ocupada
+fetch("https://eyuqdogsdwxnijswlads.supabase.co/rest/v1/rpc/interior_gay_libre", { method: "POST", headers: { apikey: "sb_publishable_sFyMqE-qsR5Pkg2RJidBVA_C9vFtxWX", "content-type": "application/json" }, body: JSON.stringify(mia ? { p_id: mia } : {}) })
+  .then(r => r.ok ? r.json() : true).then(libre => { if (libre !== false) return;
+    document.querySelectorAll("[data-agotado]").forEach(e => { e.innerHTML = e.dataset.agotado; });
+    document.querySelectorAll("[data-agotado-clase]").forEach(e => e.classList.add(e.dataset.agotadoClase));
+    if (window.interiorAgotado) window.interiorAgotado();
+  }).catch(() => {});
 </script>
 </body>
 </html>
