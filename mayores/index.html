@@ -579,13 +579,13 @@ async function enviar(e, p) {      // p = "" (formulario de abajo) o "m-" (venta
   if (!ok || !$(p + "ok").checked) return;
   const b = e.submitter || e.target.querySelector("button[type=submit]"); b.dataset.txt = b.dataset.txt || b.textContent; b.disabled = true; b.textContent = "Enviando…";
   const salida = $(p + "salida").value; let guardado = false;
+  const id = crypto.randomUUID(), token = crypto.randomUUID();
   for (let k = 0; k < 2 && !guardado; k++) try {
-    const id = crypto.randomUUID(), token = crypto.randomUUID();
     const r = await fetch(CONFIG.supabaseUrl + "/rest/v1/leads", { method: "POST", headers: Object.assign({ Prefer: "return=minimal" }, H),
       body: JSON.stringify({ id, edit_token: token, whatsapp: tel, campania: CONFIG.campania, consentimiento: true, consentimiento_texto: $(p + "consent-txt").textContent.trim(),
         utm_source: qs.get("utm_source") || "web", utm_medium: qs.get("utm_medium"), utm_campaign: qs.get("utm_campaign"),
         utm_content: `${p ? "ver precios" : "llamar"} · ${salida || "sin decidir"}` }) });
-    if (r.ok) {
+    if (r.ok || r.status === 409) {      // 409: el primer intento sí entró
       guardado = true;
       await fetch(CONFIG.supabaseUrl + "/rest/v1/rpc/lead_completar", { method: "POST", headers: H, body: JSON.stringify({ p_id: id, p_token: token, p_nombre: nombre, p_paso: 4 }) }).catch(() => {});
       fetch("/api/lead", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, token }) }).catch(() => {});
