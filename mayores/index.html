@@ -577,19 +577,22 @@ async function enviar(e, p) {      // p = "" (formulario de abajo) o "m-" (venta
   ok = marcar(p + "f-tel", /^\+34[6789]\d{8}$/.test(tel) || /^\+\d{10,15}$/.test(tel) && !tel.startsWith("+34") ? "" : "Revisa el teléfono: 9 números.") && ok;
   $(p + "c-ok").classList.toggle("bad", !$(p + "ok").checked);
   if (!ok || !$(p + "ok").checked) return;
-  const b = e.submitter || e.target.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Enviando…";
-  const salida = $(p + "salida").value;
-  try {
+  const b = e.submitter || e.target.querySelector("button[type=submit]"); b.dataset.txt = b.dataset.txt || b.textContent; b.disabled = true; b.textContent = "Enviando…";
+  const salida = $(p + "salida").value; let guardado = false;
+  for (let k = 0; k < 2 && !guardado; k++) try {
     const id = crypto.randomUUID(), token = crypto.randomUUID();
     const r = await fetch(CONFIG.supabaseUrl + "/rest/v1/leads", { method: "POST", headers: Object.assign({ Prefer: "return=minimal" }, H),
       body: JSON.stringify({ id, edit_token: token, whatsapp: tel, campania: CONFIG.campania, consentimiento: true, consentimiento_texto: $(p + "consent-txt").textContent.trim(),
         utm_source: qs.get("utm_source") || "web", utm_medium: qs.get("utm_medium"), utm_campaign: qs.get("utm_campaign"),
         utm_content: `${p ? "ver precios" : "llamar"} · ${salida || "sin decidir"}` }) });
     if (r.ok) {
+      guardado = true;
       await fetch(CONFIG.supabaseUrl + "/rest/v1/rpc/lead_completar", { method: "POST", headers: H, body: JSON.stringify({ p_id: id, p_token: token, p_nombre: nombre, p_paso: 4 }) }).catch(() => {});
       fetch("/api/lead", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, token }) }).catch(() => {});
     }
   } catch (err) { console.warn(err); }
+  // Si no se ha guardado no se le dan las gracias: nadie sabría que hay que llamarle (Pablo 23/12)
+  if (!guardado) { b.disabled = false; b.textContent = b.dataset.txt; aviso("No hemos podido guardar tu teléfono. Inténtalo otra vez o llámanos al 91 061 61 00."); return; }
   try { localStorage.setItem("ls_datos", "1"); } catch (_) { }
   document.body.classList.add("ok");
   const pila = nombre.split(" ")[0];
